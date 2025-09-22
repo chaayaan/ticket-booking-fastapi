@@ -43,3 +43,26 @@ def test_delete_ticket():
     assert response.status_code == 200
     assert response.json()["id"] == 1
     assert tickets == []
+
+def test_add_multiple_tickets():
+    tickets.clear()
+    ticket1 = {
+        "id": 1,
+        "flight_name": "Airbus 320",
+        "flight_date": "2025-10-15",
+        "flight_time": "14:30",
+        "destination": "Paris"
+    }
+    ticket2 = {
+        "id": 2,
+        "flight_name": "Boeing 747",
+        "flight_date": "2025-11-20",
+        "flight_time": "10:00",
+        "destination": "London"
+    }
+    client.post("/ticket", json=ticket1)
+    client.post("/ticket", json=ticket2)
+
+    response = client.get("/ticket")
+    assert response.status_code == 200
+    assert len(response.json()) == 2
